@@ -1,16 +1,22 @@
-# React + Vite
+SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+פרויקט React המציג קטלוג סדרות, עונות ופרקים, עם אפשרות לשמירת סדרות, סינון, מיון והצבעה לפרקים.
 
-Currently, two official plugins are available:
+הוראות הפעלה
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm install
+npm run dev
 
-## React Compiler
+תשובות לשאלות
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+שאלה 1
 
-## Expanding the ESLint configuration
+המשתנה votes גדל, אבל React לא מבצע רינדור מחדש כאשר משתנה רגיל משתנה. כאשר משתמשים ב-useState וב-setVotes, React מעדכן את המצב ומציג את הערך החדש על המסך.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+שאלה 2
+
+בחרתי ב-id של הסדרה בתור key כי הוא ייחודי וקבוע לכל סדרה. לא כדאי להשתמש ב-index כי המיקום של הסדרה במערך יכול להשתנות בעקבות סינון או מיון.
+
+שאלה 3
+
+מיינתי עותק של המערך כי הפעולה sort משנה את המערך המקורי. אם הייתי ממיינת את series עצמו, הסדר המקורי של הסדרות היה משתנה ולא היה חוזר כאשר מכבים את כפתור המיון.
