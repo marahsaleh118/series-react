@@ -6,6 +6,15 @@ import { platform, series } from "./data/series.js";
 function App() {
     const [onlyRunning, setOnlyRunning] = useState(false);
     const [sortByYear, setSortByYear] = useState(false);
+    const [savedSeries, setSavedSeries] = useState([]);
+
+    function toggleSaved(id) {
+  setSavedSeries(prev =>
+    prev.includes(id)
+      ? prev.filter(item => item !== id)
+      : [...prev, id]
+  );
+}
 
     let visibleSeries = [...series];
 
@@ -19,7 +28,11 @@ function App() {
 
     return (
         <>
-            <Header platform={platform} count={series.length} />
+            <Header
+              platform={platform}
+              count={series.length}
+              savedCount={savedSeries.length}
+            />
 
             <main className="page">
                 <div className="toolbar">
@@ -42,8 +55,12 @@ function App() {
                     הסדרות ({visibleSeries.length})
                 </h2>
 
-                <SeriesList series={visibleSeries} />
-            </main>
+              <SeriesList
+                series={visibleSeries}
+                savedSeries={savedSeries}
+                toggleSaved={toggleSaved}
+              />    
+           </main>
         </>
     );
 }
